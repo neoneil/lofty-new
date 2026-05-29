@@ -1,0 +1,203 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+:root {
+
+  /* =========================================
+     COLORS
+  ========================================= */
+
+  --bg: #f6f7fb;
+  --bg-soft: #fafafe;
+
+  --card: #ffffff;
+  --card-hover: #fcfcff;
+
+  --sidebar: #ffffff;
+
+  --border: #ececf3;
+  --border-soft: #f1f2f6;
+  --border-strong: #dcdceb;
+
+  --text: #161618;
+  --text-soft: #6f7281;
+  --text-faint: #9ea3b5;
+  
+  --theme: #6d5dfc;
+  --primary: #6d5dfc;
+  --theme-hover: #5b4df1;
+  --primary-hover: #5b4df1;
+  --primary-soft: #ede9fe;
+
+  --success: #22c55e;
+  --success-soft: #dcfce7;
+
+  --warning: #f59e0b;
+  --warning-soft: #fef3c7;
+
+  --danger: #ef4444;
+  --danger-soft: #fee2e2;
+
+  /* =========================================
+     SHADOW
+  ========================================= */
+
+  --shadow-sm: 0 1px 2px rgba(15,23,42,.04);
+
+  --shadow-md: 0 4px 12px rgba(15,23,42,.04), 0 2px 4px rgba(15,23,42,.03);
+
+  --shadow-lg: 0 20px 40px rgba(15,23,42,.06);
+
+  /* =========================================
+     RADIUS
+  ========================================= */ 
+
+  --radius-sm: 10px; 
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+
+  /* =========================================
+     LAYOUT
+  ========================================= */
+
+  --sidebar-width: 260px;
+  --topbar-height: 72px;
+
+  /* =========================================
+     TYPOGRAPHY
+  ========================================= */
+
+  --font-xs: 12px;
+  --font-sm: 14px;
+  --font-md: 16px;
+  --font-lg: 18px;
+  --font-xl: 22px;
+  --font-2xl: 30px; 
+
+  /* =========================================
+     TRANSITION
+  ========================================= */
+
+  --transition-fast: 160ms ease;
+
+  --transition-normal: 240ms ease;
+
+}
+.navbar-shell {
+  clip-path: polygon(
+    16px 0,
+    calc(100% - 16px) 0,
+    100% 50%,
+    calc(100% - 16px) 100%,
+    16px 100%,
+    0 50%
+  );
+}
+@layer components {
+
+  /* 主按钮 */
+
+  .btn-primary {
+    @apply inline-flex cursor-pointer items-center justify-center rounded px-3 py-2 text-xs transition-all duration-200;
+    background: var(--theme);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(47, 74, 63, 0.1);
+  }
+
+  .btn-primary:hover {
+    background: var(--theme-hover); 
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(47, 74, 63, 0.18);
+  }
+
+  .btn-secondary {
+    @apply relative inline-flex items-center justify-center px-2 py-1 text-[15px] font-medium transition-all duration-200 cursor-pointer;
+    background: transparent;
+    border: none;
+    color: var(--brand-accent);
+  }
+
+  .btn-secondary:hover::after {
+    width: 100%;
+  }
+
+  .btn-secondary::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background: currentColor;
+    transition: all 0.25s ease;
+    transform: translateX(-50%);
+  }
+
+  .btn-soft {
+    @apply inline-flex items-center justify-center rounded px-4 py-2 text-sm font-medium transition-all duration-200;
+    background: rgba(47, 74, 63, 0.08);
+    color: var(--brand-accent);
+  }
+
+  .btn-soft:hover {
+    background: rgba(84, 111, 101, 0.12);
+    color: var(--brand-accent-hover);
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    cursor: pointer !important;
+  }
+
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-feature-settings: "rlig" 1, "calt" 1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+  /* 统一 scrollbar */
+::selection {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d7d9e4;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c4c7d6;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+/* Hide Scrollbar */
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
